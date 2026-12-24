@@ -16,9 +16,10 @@
       <a class="logo" href="/">AgentOps</a>
       <nav>
         <a href="#capabilities">Capabilities</a>
+        <a href="#demo">Live Demo</a>
         <a href="#api">API</a>
         <a href="#deploy">Deploy</a>
-        <a href="https://github.com" class="btn btn-ghost" id="github-link">Source</a>
+        <a href="https://github.com/Ogak-AI/agentops-toolkit" class="btn btn-ghost">Source</a>
       </nav>
     </div>
   </header>
@@ -28,187 +29,88 @@
       <div class="container">
         <p class="eyebrow">Python · Agents · MCP</p>
         <h1>Build product with agents — from ticket to production</h1>
-        <p class="lede">
-          Shared skills, pre-flight hooks that catch missing context and unclear specs,
-          review agents, WhatsApp channel &amp; template setup, and an MCP server —
-          owned end to end.
-        </p>
+        <p class="lede">Shared skills, pre-flight hooks that catch missing context and unclear specs, review agents, WhatsApp channel &amp; template setup, and an MCP server — owned end to end.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#api">Try the API shape</a>
-          <a class="btn btn-secondary" href="#deploy">Deploy guide</a>
+          <a class="btn btn-primary" href="#demo">Try Live Demo</a>
+          <a class="btn btn-secondary" href="https://agentops-toolkit.onrender.com/docs">API Docs</a>
         </div>
       </div>
     </section>
 
-    <section id="capabilities" class="section">
+    <section id="demo" class="section">
+      <div class="container">
+        <h2>Live Demo</h2>
+        <p class="section-intro">These buttons call the live Python API on Render. First call may take 30 seconds while Render wakes up.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin:20px 0">
+          <button class="btn btn-primary" onclick="callApi('GET','/health')">Health</button>
+          <button class="btn btn-primary" onclick="callApi('GET','/skills')">List Skills</button>
+          <button class="btn btn-primary" onclick="whatsapp()">WhatsApp Setup Agent</button>
+          <button class="btn btn-primary" onclick="reviewPlan()">Review Agent</button>
+          <button class="btn btn-primary" onclick="workflow()">Run Workflow</button>
+          <button class="btn btn-primary" onclick="callApi('GET','/metrics')">Metrics</button>
+        </div>
+        <pre id="out" class="code-block" style="min-height:220px;white-space:pre-wrap">Click a button above.</pre>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section section-alt">
       <div class="container">
         <h2>What this proves</h2>
         <div class="grid">
-          <article class="card">
-            <h3>Product agents</h3>
-            <p>Features and services across a Python backend — WhatsApp setup agent runs context → review → pre-flight → provision → templates.</p>
-          </article>
-          <article class="card">
-            <h3>Team building blocks</h3>
-            <p>Skills, hooks, review agents, and workflows other engineers import and use every day.</p>
-          </article>
-          <article class="card">
-            <h3>Fix agent failures at the source</h3>
-            <p>Missing context, weak checks, unclear specs — detected and blocked before side effects.</p>
-          </article>
-          <article class="card">
-            <h3>AI product surface</h3>
-            <p>Agents that set up WhatsApp channels and templates for clients, plus an MCP server.</p>
-          </article>
-          <article class="card">
-            <h3>End-to-end ownership</h3>
-            <p>Talk to the person who needs it, decide what to build, ship it, watch it in production with structured logs and metrics.</p>
-          </article>
-          <article class="card">
-            <h3>HTTP + MCP</h3>
-            <p>Same logic exposed as REST (FastAPI) and MCP tools so UIs, other agents, and IDEs can call it.</p>
-          </article>
+          <article class="card"><h3>Product agents</h3><p>WhatsApp setup agent runs context → review → pre-flight → provision → templates.</p></article>
+          <article class="card"><h3>Team building blocks</h3><p>Skills, hooks, review agents, and workflows other engineers import and use every day.</p></article>
+          <article class="card"><h3>Fix agent failures at the source</h3><p>Missing context, weak checks, unclear specs — detected and blocked before side effects.</p></article>
+          <article class="card"><h3>AI product surface</h3><p>Agents that set up WhatsApp channels and templates for clients, plus an MCP server.</p></article>
+          <article class="card"><h3>End-to-end ownership</h3><p>Ship it, watch it in production with structured logs and metrics.</p></article>
+          <article class="card"><h3>HTTP + MCP</h3><p>Same logic exposed as REST (FastAPI) and MCP tools.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="api" class="section section-alt">
+    <section id="api" class="section">
       <div class="container">
         <h2>HTTP API</h2>
-        <p class="section-intro">Deploy the FastAPI app on Render, Railway, or Fly. Base path examples below.</p>
-
+        <p class="section-intro">Live base: <code>https://agentops-toolkit.onrender.com</code></p>
         <div class="endpoints">
-          <div class="endpoint">
-            <span class="method get">GET</span>
-            <code>/health</code>
-            <span class="desc">Liveness</span>
-          </div>
-          <div class="endpoint">
-            <span class="method get">GET</span>
-            <code>/skills</code>
-            <span class="desc">List shared skills</span>
-          </div>
-          <div class="endpoint">
-            <span class="method post">POST</span>
-            <code>/skills/run</code>
-            <span class="desc">Run a skill by name</span>
-          </div>
-          <div class="endpoint">
-            <span class="method post">POST</span>
-            <code>/review</code>
-            <span class="desc">Review an agent plan</span>
-          </div>
-          <div class="endpoint">
-            <span class="method post">POST</span>
-            <code>/whatsapp/setup</code>
-            <span class="desc">Provision channel + templates</span>
-          </div>
-          <div class="endpoint">
-            <span class="method post">POST</span>
-            <code>/workflow/run</code>
-            <span class="desc">Run an ordered skill workflow</span>
-          </div>
-          <div class="endpoint">
-            <span class="method get">GET</span>
-            <code>/metrics</code>
-            <span class="desc">In-memory metrics summary</span>
-          </div>
+          <div class="endpoint"><span class="method get">GET</span><code>/health</code><span class="desc">Liveness</span></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/skills</code><span class="desc">List shared skills</span></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/skills/run</code><span class="desc">Run a skill by name</span></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/review</code><span class="desc">Review an agent plan</span></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/whatsapp/setup</code><span class="desc">Provision channel + templates</span></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/workflow/run</code><span class="desc">Run an ordered skill workflow</span></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/metrics</code><span class="desc">Metrics summary</span></div>
         </div>
-
-        <h3 class="mt">Example: setup WhatsApp</h3>
-        <pre class="code-block"><code>curl -X POST "$API_URL/whatsapp/setup" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "client_id": "acme_42",
-    "display_name": "Acme Orders",
-    "phone_number": "+15551234567",
-    "templates": [{
-      "name": "order_update",
-      "category": "UTILITY",
-      "language": "en",
-      "body": "Your order {{1}} has shipped."
-    }],
-    "ticket": {
-      "title": "Onboard Acme WhatsApp",
-      "goal": "Provision channel and one utility template.",
-      "acceptance_criteria": ["Channel ACTIVE", "Template created"],
-      "constraints": ["dry_run"]
-    }
-  }'</code></pre>
       </div>
     </section>
 
-    <section id="deploy" class="section">
+    <section id="deploy" class="section section-alt">
       <div class="container">
         <h2>Deploy</h2>
-        <div class="grid two">
-          <article class="card">
-            <h3>This site → Netlify</h3>
-            <p>Static landing &amp; docs. Point Netlify at the <code>web/</code> folder (see <code>netlify.toml</code>).</p>
-            <ol class="steps">
-              <li>Push repo to GitHub</li>
-              <li>New site from Git on Netlify</li>
-              <li>Publish directory: <code>web</code></li>
-            </ol>
-          </article>
-          <article class="card">
-            <h3>API → Render / Railway / Fly</h3>
-            <p>Python process serving FastAPI. Use the included <code>Dockerfile</code>, <code>Procfile</code>, or <code>render.yaml</code>.</p>
-            <ol class="steps">
-              <li>Connect the same repo</li>
-              <li>Build: <code>pip install -e .</code></li>
-              <li>Start: <code>PYTHONPATH=src uvicorn api.main:app --host 0.0.0.0 --port $PORT</code></li>
-            </ol>
-          </article>
-        </div>
-
-        <h3 class="mt">Local</h3>
+        <p>Site on Netlify, API on Render. Repo: <a href="https://github.com/Ogak-AI/agentops-toolkit">github.com/Ogak-AI/agentops-toolkit</a></p>
         <pre class="code-block"><code>pip install -e ".[dev]"
-PYTHONPATH=src uvicorn api.main:app --reload --port 8000
-# open http://127.0.0.1:8000/docs</code></pre>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <h2>Architecture</h2>
-        <pre class="code-block arch"><code>Ticket / API request
-        │
-        ▼
-┌───────────────┐     ┌────────────────┐
-│ Spec validator│     │ Context checker│
-└───────┬───────┘     └────────┬───────┘
-        │                      │
-        └──────────┬───────────┘
-                   ▼
-            Pre-flight gate
-                   │
-                   ▼
-            Review agent
-                   │
-                   ▼
-         Skills (shared registry)
-                   │
-         ┌─────────┴─────────┐
-         ▼                   ▼
-  WhatsApp setup        MCP / HTTP
-  (channel+templates)   tools surface
-                   │
-                   ▼
-         Logs + metrics (observe)</code></pre>
+PYTHONPATH=src uvicorn api.main:app --reload --port 8000</code></pre>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>AgentOps Toolkit · Python agents, skills, hooks, MCP · From ticket to production</p>
-    </div>
-  </footer>
+  <footer class="footer"><div class="container"><p>AgentOps Toolkit · From ticket to production</p></div></footer>
 
   <script>
-    // Optional: set API base if you deploy the FastAPI app and want live demos later
-    window.AGENTOPS_API = window.AGENTOPS_API || "";
+    const API = "https://agentops-toolkit.onrender.com";
+    async function callApi(method, path, body) {
+      const out = document.getElementById('out');
+      out.textContent = "Calling " + method + " " + path + " ...";
+      try {
+        const r = await fetch(API + path, {method, headers:{"Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
+        const data = await r.json().catch(()=>({status:r.status}));
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch(e) {
+        out.textContent = "Error: " + e + "\n\nIf this mentions CORS / Failed to fetch, the API needs CORS middleware.";
+      }
+    }
+    function whatsapp(){ callApi('POST','/whatsapp/setup',{client_id:"acme_42",display_name:"Acme Orders",phone_number:"+15551234567",templates:[{name:"order_update",category:"UTILITY",language:"en",body:"Your order {{1}} has shipped."}],ticket:{title:"Onboard Acme WhatsApp",goal:"Provision channel and one utility template.",acceptance_criteria:["Channel ACTIVE","Template created"],constraints:["dry_run"]}}); }
+    function reviewPlan(){ callApi('POST','/review',{plan:{title:"Onboard Acme WhatsApp",goal:"Provision channel",steps:["create template"]},context:{}}); }
+    function workflow(){ callApi('POST','/workflow/run',{name:"api_workflow",steps:[],context:{}}); }
   </script>
 </body>
 </html>
