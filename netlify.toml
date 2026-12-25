@@ -4,6 +4,7 @@
   publish = "dist"
 [build.environment]
   NODE_VERSION = "20"
+  VITE_API_URL = "https://agentops-toolkit.onrender.com"
 [[redirects]]
   from = "/*"
   to = "/index.html"
